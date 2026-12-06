@@ -13,7 +13,9 @@ const inputCambioCategoria = document.getElementById('cambio-categoria');
 const btnCambioCategoria = document.getElementById('btnCambioCategoria');
 
 let gastos = leerGastos();
+let categorias = leerCategorias();
 mostrarGastos();
+mostrarCategorias(categorias);
 
 function mostrarTabla (gastosLista) {
     tbody.innerHTML = '';
@@ -74,11 +76,11 @@ function totalesCategoria (gastos, categoria) {
 
 function mostrarTotalesCategoria () {
     totalCategoria.innerHTML = '';
-    for (const categoria of selectCategoria.options) {
-        if (totalesCategoria(gastos, categoria.value) ) {
-            const categoriaValue = totalesCategoria(gastos, categoria.value);
+    for (const categoria of categorias) {
+        if (totalesCategoria(gastos, categoria) ) {
+            const categoriaValue = totalesCategoria(gastos, categoria);
             const liCategoria = document.createElement('li');
-            liCategoria.textContent = `${categoria.value}: ${categoriaValue.toFixed(2)}$`;
+            liCategoria.textContent = `${categoria}: ${categoriaValue.toFixed(2)}$`;
             totalCategoria.appendChild(liCategoria);
         }
     }
@@ -137,6 +139,29 @@ function leerGastos () {
 }
 }
 
+function leerCategorias () {
+    try {
+    const categoriasTexto = localStorage.getItem('categorias');
+    const categoriaOriginal = JSON.parse(categoriasTexto);
+    if (Array.isArray(categoriaOriginal) === false) {
+        return ['Ocio', 'Comida'];
+    }
+    return categoriaOriginal;
+    } catch (error) {
+        return ['Ocio', 'Comida'];
+}
+}
+
+function mostrarCategorias (categoriaLista) {
+    categoriaLista.forEach(categoria => {
+        const optionSelect = document.createElement('option');
+        optionSelect.textContent = categoria;
+        optionSelect.value = categoria;
+        selectCategoria.appendChild(optionSelect);
+        selectFiltrarCategoria.appendChild(optionSelect.cloneNode(true));
+    });
+}
+
 form.addEventListener('submit', function(e) {
     e.preventDefault();
     const montoNumber = Number(inputMonto.value);
@@ -186,10 +211,11 @@ btnCambioCategoria.addEventListener('click', function() {
     if (categoriaNueva.trim() === '') {
         return;
     }
-    const optionSelect = document.createElement('option');
-    optionSelect.textContent = categoriaNueva;
-    optionSelect.value = categoriaNueva;
-    selectCategoria.appendChild(optionSelect);
-    selectFiltrarCategoria.appendChild(optionSelect.cloneNode(true));
+    const categoriaNuevaTrim = categoriaNueva.trim();
+    const listaCategoriaNueva = [categoriaNuevaTrim]
+    categorias.push(categoriaNuevaTrim);
+    mostrarCategorias(listaCategoriaNueva);
+    const categoriasTexto = JSON.stringify(categorias);
+    localStorage.setItem('categorias', categoriasTexto);
     inputCambioCategoria.value = '';
 })

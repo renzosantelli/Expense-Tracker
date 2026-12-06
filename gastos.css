@@ -6,8 +6,8 @@
     --texto-suave: #4A5568;
     --borde: #B8C0CC;
     --linea: #DDE2EA;
-    --acento: #2848D8;
-    --acento-oscuro: #1E3BB3;
+    --acento: #1EA35B;
+    --acento-oscuro: #134E2A;
     --error: #B42318;
 }
 * {
@@ -98,7 +98,7 @@ input, select {
     border: 0;
     border-radius: 0.625rem;
     background-color: var(--acento);
-    color: #fff;
+    color: #272727;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -167,6 +167,7 @@ caption {
     }
 .btn-agregar:hover {
     background-color: var(--acento-oscuro);
+    color: #fff;
 }
 .btnEliminar:hover, .btnEliminar:focus-visible {
     background-color: #FDECEA;
