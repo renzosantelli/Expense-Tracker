@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <script src="gastos.js" defer></script>
+    <link rel="stylesheet" href="gastos.css" />
+  </head>
+  <body>
+    <main>
+      <section class="totales">
+        <ul>
+          <li>Total Gastado</li>
+          <li id="totalGeneral">0.00$</li>
+          <li id="porCategoria">
+            <ul id="listaPorCategoria"></ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="seccionFormulario">
+        <form class="formulario" id="formulario">
+          <div class="campo">
+            <div class="atajos">
+              <label for="descripcion">Descripcion: </label>
+              <p>(Alt + A)</p>
+            </div>
+            <input
+              type="text"
+              id="descripcion"
+              placeholder="Descripcion"
+              minlength="1"
+            />
+          </div>
+
+          <div class="campo">
+            <div class="atajos">
+              <label for="monto">Monto: </label>
+              <p>(Alt + S)</p>
+            </div>
+            <input type="text" id="monto" inputmode="decimal" />
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoria: </label>
+            <select name="categoria" id="categoria">
+              <option value="Ocio">Ocio</option>
+              <option value="Comida">Comida</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+
+          <div class="campo">
+              <label for="cambio-categoria">Cambia las Categorias: </label>
+              <div class="cambio-categoria-div">
+              <input type="text" id="cambio-categoria" />
+              <button type="button" id="btnCambioCategoria">+</button>
+            </div>
+          </div>
+
+          <button class="btn-agregar" id="btnAgregar">Agregar</button>
+        </form>
+
+        <p id="errorAlert"></p>
+      </section>
+      <section class="seccionTabla">
+        <div class="controles">
+          <div class="campo">
+            <label for="filtrar">Filtrar por: </label>
+            <select name="filtrar" id="filtrar">
+              <option value="Todo">Todo</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Comida">Comida</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ordenar">Ordenar de: </label>
+            <select name="ordenar" id="ordenar">
+              <option value="original">Orden de agregacion</option>
+              <option value="mayorMenor">Mayor a Menor</option>
+              <option value="menorMayor">Menor a Mayor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tabla" id="tabla">
+          <table>
+            <caption>
+              Tabla de Gastos
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Descripcion</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Monto</th>
+                <th scope="col">Eliminar</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <p id="noHayGastos">Aun no hay gastos</p>
+      </section>
+    </main>
+  </body>
+</html>
