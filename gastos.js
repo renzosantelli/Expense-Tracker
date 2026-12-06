@@ -190,5 +190,6 @@ btnCambioCategoria.addEventListener('click', function() {
     optionSelect.textContent = categoriaNueva;
     optionSelect.value = categoriaNueva;
     selectCategoria.appendChild(optionSelect);
+    selectFiltrarCategoria.appendChild(optionSelect);
     inputCambioCategoria.value = '';
 })
