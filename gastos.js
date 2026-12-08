@@ -4,6 +4,8 @@ const inputMonto = document.getElementById("monto");
 const selectCategoria = document.getElementById("categoria");
 const selectFiltrarCategoria = document.getElementById("filtrar");
 const selectOrdenar = document.getElementById("ordenar");
+const selectFecha = document.getElementById("periodo-rapido");
+const selectPeriodo = document.getElementById("periodo-concreto");
 const errorAlert = document.getElementById("errorAlert");
 const tbody = document.getElementById("tbody");
 const noHayGastosAlert = document.getElementById("noHayGastos");
@@ -11,6 +13,10 @@ const totalGeneral = document.getElementById("totalGeneral");
 const totalCategoria = document.getElementById("listaPorCategoria");
 const inputCambioCategoria = document.getElementById("cambio-categoria");
 const btnCambioCategoria = document.getElementById("btnCambioCategoria");
+const campoSelectAños = document.getElementById("selectAños");
+const campoSelectMeses = document.getElementById("selectMeses");
+const selectAños = document.getElementById("años");
+const selectMeses = document.getElementById('meses');
 
 let gastos = leerGastos();
 let categorias = leerCategorias();
@@ -62,7 +68,7 @@ function totales(gastos) {
 }
 
 function mostrarTotales() {
-  totalGeneral.textContent = `${totales(gastos).toFixed(2)}$`;
+  totalGeneral.textContent = `${totales(listaFiltradaTiempo(gastos)).toFixed(2)}$`;
 }
 
 function totalesCategoria(gastos, categoria) {
@@ -78,9 +84,10 @@ function totalesCategoria(gastos, categoria) {
 
 function mostrarTotalesCategoria() {
   totalCategoria.innerHTML = "";
+  const gastosFiltrados = listaFiltradaTiempo(gastos);
   for (const categoria of categorias) {
-    if (totalesCategoria(gastos, categoria)) {
-      const categoriaValue = totalesCategoria(gastos, categoria);
+    if (totalesCategoria(gastosFiltrados, categoria)) {
+      const categoriaValue = totalesCategoria(gastosFiltrados, categoria);
       const liCategoria = document.createElement("li");
       liCategoria.textContent = `${categoria}: ${categoriaValue.toFixed(2)}$`;
       totalCategoria.appendChild(liCategoria);
@@ -101,10 +108,15 @@ function filtrarCategoria(gastos, categoria) {
 function leerFiltrar() {
   const categoriaFiltrar = selectFiltrarCategoria.value;
   const categoriaFiltrada = filtrarCategoria(gastos, categoriaFiltrar);
-  return categoriaFiltrada;
-}
+  return listaFiltradaTiempo(categoriaFiltrada);
+} 
 
 function mostrarGastos() {
+  mostrarTablaTotales()
+  mostrarListaAños(listaAños(gastos));
+}
+
+function mostrarTablaTotales() {
   actualizarTabla();
   mostrarTotales();
   mostrarTotalesCategoria();
@@ -112,6 +124,18 @@ function mostrarGastos() {
 
 function actualizarTabla() {
   mostrarTabla(ordenarTabla(leerFiltrar()));
+}
+
+function ocultarSelectsConcretos () {
+  campoSelectMeses.style.display = "none";
+  campoSelectAños.style.display = "none";
+}
+
+function listaFiltradaTiempo (gastos) {
+  const listaNueva = ordenarFechaRapida(gastos);
+  const listaNuevaFiltrada = filtrarAño(listaNueva, Number(selectAños.value));
+  const listaNuevaFiltradaNueva = filtrarMes(listaNuevaFiltrada, Number(selectMeses.value));
+  return listaNuevaFiltradaNueva;
 }
 
 function ordenarTabla(gastosLista) {
@@ -127,6 +151,83 @@ function ordenarTabla(gastosLista) {
     return a.monto - b.monto;
   });
   return gastosOrdenados;
+}
+
+function ordenarFechaRapida(gastosLista) {
+  if (selectFecha.value === "Todo") {
+    return gastosLista;
+  } else if (selectFecha.value === "Semana") {
+    const ahora = new Date();
+    const diaSemana = ahora.getDay();
+    const diasDesdeLunes = diaSemana === 0 ? 6 : diaSemana - 1;
+    const fechaDesdeLunes = new Date(
+      ahora.getFullYear(),
+      ahora.getMonth(),
+      ahora.getDate() - diasDesdeLunes,
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    const gastosPorSemana = gastosLista.filter(
+      (g) => g.fecha && g.fecha >= fechaDesdeLunes,
+    );
+    return gastosPorSemana;
+  } else if (selectFecha.value === "Mes") {
+    const ahora = new Date();
+    const inicioMes = new Date(
+      ahora.getFullYear(),
+      ahora.getMonth(),
+      1,
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    const gastosPorMes = gastosLista.filter(
+      (g) => g.fecha && g.fecha >= inicioMes,
+    );
+    return gastosPorMes;
+  }
+}
+
+function listaAños(gastosLista) {
+  const gastosConFecha = gastosLista.filter((g) => g.fecha);
+  const añoGastos = gastosConFecha.map((g) => new Date(g.fecha).getFullYear());
+  const listaAñosSinRepepetidos = [...new Set(añoGastos)];
+  return listaAñosSinRepepetidos;
+}
+
+function mostrarListaAños(añosLista) {
+  selectAños.innerHTML = "";
+  añosLista.forEach((año) => {
+    const optionSelect = document.createElement("option");
+    optionSelect.textContent = año;
+    optionSelect.value = año;
+    selectAños.appendChild(optionSelect);
+  });
+}
+
+function filtrarAño(gastos, año) {
+  if (selectPeriodo.value === 'Año' || selectPeriodo.value === 'Mes') {
+    const gastosFiltrados = gastos.filter(function (g) {
+      return new Date(g.fecha).getFullYear() === año;
+    });
+    return gastosFiltrados; 
+  } else {
+    return gastos;
+  }
+}
+
+function filtrarMes(gastos, mes) {
+  if (selectPeriodo.value === 'Mes') {
+    const gastosFiltrados = gastos.filter(function (g) {
+      return new Date(g.fecha).getMonth() === mes;
+    })
+    return gastosFiltrados;
+  } else {
+    return gastos
+  }
 }
 
 function guardarGastos() {
@@ -188,6 +289,7 @@ form.addEventListener("submit", function (e) {
     descripcion: inputDescripcion.value.trim(),
     monto: montoNumber,
     categoria: selectCategoria.value,
+    fecha: Date.now(),
   };
   gastos.push(datosForm);
   guardarGastos();
@@ -205,6 +307,14 @@ selectFiltrarCategoria.addEventListener("change", function () {
 selectOrdenar.addEventListener("change", function () {
   actualizarTabla();
 });
+
+selectAños.addEventListener('change', function () {
+  mostrarTablaTotales();
+})
+
+selectMeses.addEventListener('change', function () {
+  mostrarTablaTotales();
+})
 
 document.addEventListener("keydown", function (evento) {
   if (evento.key === "Escape") {
@@ -236,4 +346,27 @@ btnCambioCategoria.addEventListener("click", function () {
   const categoriasTexto = JSON.stringify(categorias);
   localStorage.setItem("categorias", categoriasTexto);
   inputCambioCategoria.value = "";
+});
+selectFecha.addEventListener("change", function () {
+  if (selectFecha.value === "Semana" || selectFecha.value === "Mes") {
+    selectPeriodo.value = "Normal";
+    ocultarSelectsConcretos();
+  }
+  actualizarTabla();
+});
+selectPeriodo.addEventListener("change", function () {
+  if (selectPeriodo.value === "Normal") {
+    ocultarSelectsConcretos();
+    actualizarTabla();
+  } else if (selectPeriodo.value === "Año") {
+    selectFecha.value = "Todo";
+    campoSelectAños.style.display = "flex";
+    campoSelectMeses.style.display = "none";
+    actualizarTabla();
+  } else if (selectPeriodo.value === "Mes") {
+    selectFecha.value = "Todo";
+    campoSelectMeses.style.display = "flex";
+    campoSelectAños.style.display = "flex";
+    actualizarTabla();
+  }
 });

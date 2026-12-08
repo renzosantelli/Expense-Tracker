@@ -162,6 +162,7 @@ td:nth-child(3) {
 }
 .tabla {
   overflow-x: auto;
+  width: 100%;
 }
 caption {
   text-align: left;
@@ -214,4 +215,14 @@ tbody tr:hover {
 }
 .cambio-categoria-div button:hover {
   transform: scale(1.08);
+}
+#selectPeriodo {
+  width: 100%;
+}
+#selectMeses {
+  display: none;
+}
+
+#selectAños {
+  display: none;
 }
