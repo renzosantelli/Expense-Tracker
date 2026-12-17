@@ -10,136 +10,275 @@
     <link rel="stylesheet" href="gastos.css" />
   </head>
   <body>
+    <header>
+      <h1>Expense Tracker</h1>
+      <div class="buttonsPestaña">
+        <button class="pestañaActiva" id="btnGastos">Gastos</button>
+        <button id="btnIngresos">Ingresos</button>
+      </div>
+    </header>
     <main>
-      <section class="totales">
-        <ul>
-          <li>Total Gastado</li>
-          <li id="totalGeneral">0.00$</li>
-          <li id="porCategoria">
-            <ul id="listaPorCategoria"></ul>
-          </li>
-        </ul>
+      <section class="gastos" id="pestañaGastos">
+        <section class="totales">
+          <ul>
+            <li>Total Gastado</li>
+            <li id="totalGeneral">0.00$</li>
+            <li id="porCategoria">
+              <ul id="listaPorCategoria"></ul>
+            </li>
+          </ul>
+        </section>
+
+        <section class="seccionFormulario">
+          <form class="formulario" id="formulario">
+            <div class="campo">
+              <div class="atajos">
+                <label for="descripcion">Descripcion: </label>
+                <p>(Alt + A)</p>
+              </div>
+              <input
+                type="text"
+                id="descripcion"
+                placeholder="Descripcion"
+                minlength="1"
+              />
+            </div>
+
+            <div class="campo">
+              <div class="atajos">
+                <label for="monto">Monto: </label>
+                <p>(Alt + S)</p>
+              </div>
+              <input type="text" id="monto" inputmode="decimal" />
+            </div>
+
+            <div class="campo">
+              <label for="categoria">Categoria: </label>
+              <select name="categoria" id="categoria"></select>
+            </div>
+
+            <div class="campo">
+              <label for="cambio-categoria">Cambia las Categorias: </label>
+              <div class="cambio-categoria-div">
+                <input type="text" id="cambio-categoria" />
+                <button type="button" id="btnCambioCategoria">+</button>
+              </div>
+            </div>
+
+            <button class="btn-agregar" id="btnAgregar">Agregar</button>
+          </form>
+
+          <p id="errorAlert"></p>
+        </section>
+        <section class="seccionTabla">
+          <div class="controles">
+            <div class="campo">
+              <label for="filtrar">Filtrar por: </label>
+              <select name="filtrar" id="filtrar">
+                <option value="Todo">Todo</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="ordenar">Ordenar de: </label>
+              <select name="ordenar" id="ordenar">
+                <option value="original">Orden de agregacion</option>
+                <option value="mayorMenor">Mayor a Menor</option>
+                <option value="menorMayor">Menor a Mayor</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="periodo-rapido">Fecha: </label>
+              <select name="periodo-rapido" id="periodo-rapido">
+                <option value="Todo">Todo</option>
+                <option value="Semana">Esta Semana</option>
+                <option value="Mes">Este Mes</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="periodo-concreto">Periodo: </label>
+              <select name="periodo-concreto" id="periodo-concreto">
+                <option value="Normal">Normal</option>
+                <option value="Mes">Mes</option>
+                <option value="Año">Año</option>
+              </select>
+            </div>
+
+            <div class="campo" id="selectMeses">
+              <label for="meses">Meses: </label>
+              <select name="meses" id="meses">
+                <option value="0">Enero</option>
+                <option value="1">Febrero</option>
+                <option value="2">Marzo</option>
+                <option value="3">Abril</option>
+                <option value="4">Mayo</option>
+                <option value="5">Junio</option>
+                <option value="6">Julio</option>
+                <option value="7">Agosto</option>
+                <option value="8">Septiembre</option>
+                <option value="9">Octubre</option>
+                <option value="10">Noviembre</option>
+                <option value="11">Diciembre</option>
+              </select>
+            </div>
+
+            <div class="campo" id="selectAños">
+              <label for="años">Años: </label>
+              <select name="años" id="años"></select>
+            </div>
+          </div>
+
+          <div class="tabla" id="tabla">
+            <table>
+              <caption>
+                Tabla de Gastos
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Descripcion</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Monto</th>
+                  <th scope="col">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+
+          <p id="noHayGastos">Aun no hay gastos</p>
+        </section>
       </section>
 
-      <section class="seccionFormulario">
-        <form class="formulario" id="formulario">
-          <div class="campo">
-            <div class="atajos">
-              <label for="descripcion">Descripcion: </label>
-              <p>(Alt + A)</p>
+      <section class="ingresos" id="pestañaIngresos">
+        <div class="totalesIngresos" id="totalesIngresos">
+          <ul>
+            <li>Dinero total general</li>
+            <li id="dineroTotalGeneral">0.00$</li>
+          </ul>
+
+          <div class="metricasIngresos">
+            <div class="campoMetricas">
+              <ul>
+                <li>Ingreso mas alto del mes</li>
+                <li id="ingresoMasAltoMes">0.00$</li>
+              </ul>
             </div>
-            <input
-              type="text"
-              id="descripcion"
-              placeholder="Descripcion"
-              minlength="1"
-            />
-          </div>
 
-          <div class="campo">
-            <div class="atajos">
-              <label for="monto">Monto: </label>
-              <p>(Alt + S)</p>
-            </div>
-            <input type="text" id="monto" inputmode="decimal" />
-          </div>
-
-          <div class="campo">
-            <label for="categoria">Categoria: </label>
-            <select name="categoria" id="categoria"></select>
-          </div>
-
-          <div class="campo">
-            <label for="cambio-categoria">Cambia las Categorias: </label>
-            <div class="cambio-categoria-div">
-              <input type="text" id="cambio-categoria" />
-              <button type="button" id="btnCambioCategoria">+</button>
+            <div class="campoMetricas">
+              <ul>
+                <li>Total ingresado este mes</li>
+                <li id="totalIngresoMes">0.00$</li>
+              </ul>
             </div>
           </div>
+        </div>
 
-          <button class="btn-agregar" id="btnAgregar">Agregar</button>
-        </form>
+        <div class="agregarIngreso" id="agregarIngreso">
+          <p class="tituloDiv">Agregar ingreso</p>
 
-        <p id="errorAlert"></p>
-      </section>
-      <section class="seccionTabla">
-        <div class="controles">
-          <div class="campo">
-            <label for="filtrar">Filtrar por: </label>
-            <select name="filtrar" id="filtrar">
-              <option value="Todo">Todo</option>
+          <div class="ingresoRecurrente">
+            <p>Ingreso recurrente</p>
+            <div id="recurrentesContainer"></div>
+            <button class="btnNuevoRecurrente" id="btnNuevoRecurrente">+ Nuevo recurrente</button>
+          </div>
+
+          <form id="formIngresoRecurrente" class="formulario">
+            <div class="campo">
+            <label for="descripcionRecurrente">Descripcion: </label>
+            <input type="text" id="descripcionRecurrente" maxlength="30">
+            </div>
+
+            <div class="campo">
+            <label for="montoRecurrente">Monto: </label>
+            <input type="text" id="montoRecurrente">
+            </div>
+
+            <div class="campo">
+            <label for="frecuenciaRecurrente">Frecuencia: </label>
+            <select name="frecuenciaRecurrente" id="frecuenciaRecurrente">
+              <option value="cadaSemana">Cada Semana</option>
+              <option value="cadaMes" selected>Cada Mes</option>
             </select>
-          </div>
+            </div>
 
-          <div class="campo">
-            <label for="ordenar">Ordenar de: </label>
-            <select name="ordenar" id="ordenar">
-              <option value="original">Orden de agregacion</option>
-              <option value="mayorMenor">Mayor a Menor</option>
-              <option value="menorMayor">Menor a Mayor</option>
+            <div id="selectFechaMesRecurrente">
+              <div class="campo">
+            <label for="fechaMesRecurrente">Fecha: </label>
+            <input type="number" min="1" max="28" id="fechaMesRecurrente">
+              </div>
+            </div>
+
+            <div class="campo">
+            <div id="selectDiaSemanaRecurrente">
+            <label for="diaSemanaRecurrente">Dia: </label>
+            <select name="diaSemanaRecurrente" id="diaSemanaRecurrente">
+              <option value="1">Lunes</option>
+              <option value="2">Martes</option>
+              <option value="3">Miercoles</option>
+              <option value="4">Jueves</option>
+              <option value="5">Viernes</option>
+              <option value="6">Sabado</option>
+              <option value="0">Domingo</option>
             </select>
-          </div>
+            </div>
+            </div>
 
-          <div class="campo">
-            <label for="periodo-rapido">Fecha: </label>
-            <select name="periodo-rapido" id="periodo-rapido">
+            <button class="btn-agregar">Añadir Ingreso</button>
+            <button class="btn-cancelar-recurrente" id="btnCancelarRecurrente" type="button">Cancelar</button>
+          </form>
+          <p id="errorAlertRecurrentes"></p>
+
+          <form class="formulario" id="formularioIngresos">
+            <div class="campo">
+              <label for="descripcionIngreso">Descripcion: </label>
+              <input
+                type="text"
+                id="descripcionIngreso"
+                placeholder="Descripcion"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="montoIngreso">Monto: </label>
+              <input type="text" id="montoIngreso" inputmode="decimal" />
+            </div>
+
+            <button class="btn-agregar" id="btnAgregarIngreso">
+              Agregar Ingreso
+            </button>
+          </form>
+
+          <p id="errorAlertIngresos"></p>
+        </div>
+
+        <div class="historialIngresos" id="historialIngresos">
+          <div class="headerHistorial">
+            <p class="tituloDiv">Historial</p>
+
+            <select name="filtroTiempoHistorial" id="filtroTiempoHistorial">
               <option value="Todo">Todo</option>
               <option value="Semana">Esta Semana</option>
               <option value="Mes">Este Mes</option>
             </select>
           </div>
 
-          <div class="campo">
-            <label for="periodo-concreto">Periodo: </label>
-            <select name="periodo-concreto" id="periodo-concreto">
-              <option value="Normal">Normal</option>
-              <option value="Mes">Mes</option>
-              <option value="Año">Año</option>
-            </select>
+          <div class="tabla" id="tablaIngresos">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Descripcion</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Monto</th>
+                  <th scope="col">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyIngresos"></tbody>
+            </table>
           </div>
-
-          <div class="campo" id="selectMeses">
-            <label for="meses">Meses: </label>
-            <select name="meses" id="meses">
-              <option value="0">Enero</option>
-              <option value="1">Febrero</option>
-              <option value="2">Marzo</option>
-              <option value="3">Abril</option>
-              <option value="4">Mayo</option>
-              <option value="5">Junio</option>
-              <option value="6">Julio</option>
-              <option value="7">Agosto</option>
-              <option value="8">Septiembre</option>
-              <option value="9">Octubre</option>
-              <option value="10">Noviembre</option>
-              <option value="11">Diciembre</option>
-            </select>
-          </div>
-
-          <div class="campo" id="selectAños">
-            <label for="años">Años: </label>
-            <select name="años" id="años"></select>
-          </div>
+          <p id="noHayIngresos">Aun no hay ingresos</p>
         </div>
-
-        <div class="tabla" id="tabla">
-          <table>
-            <caption>
-              Tabla de Gastos
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Descripcion</th>
-                <th scope="col">Categoria</th>
-                <th scope="col">Monto</th>
-                <th scope="col">Eliminar</th>
-              </tr>
-            </thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
-
-        <p id="noHayGastos">Aun no hay gastos</p>
       </section>
     </main>
   </body>

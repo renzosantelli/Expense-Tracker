@@ -1,3 +1,7 @@
+const btnGastos = document.getElementById("btnGastos");
+const btnIngresos = document.getElementById("btnIngresos");
+const pestañaGastos = document.getElementById("pestañaGastos");
+const pestañaIngresos = document.getElementById("pestañaIngresos");
 const form = document.getElementById("formulario");
 const inputDescripcion = document.getElementById("descripcion");
 const inputMonto = document.getElementById("monto");
@@ -16,7 +20,7 @@ const btnCambioCategoria = document.getElementById("btnCambioCategoria");
 const campoSelectAños = document.getElementById("selectAños");
 const campoSelectMeses = document.getElementById("selectMeses");
 const selectAños = document.getElementById("años");
-const selectMeses = document.getElementById('meses');
+const selectMeses = document.getElementById("meses");
 
 let gastos = leerGastos();
 let categorias = leerCategorias();
@@ -109,10 +113,10 @@ function leerFiltrar() {
   const categoriaFiltrar = selectFiltrarCategoria.value;
   const categoriaFiltrada = filtrarCategoria(gastos, categoriaFiltrar);
   return listaFiltradaTiempo(categoriaFiltrada);
-} 
+}
 
 function mostrarGastos() {
-  mostrarTablaTotales()
+  mostrarTablaTotales();
   mostrarListaAños(listaAños(gastos));
 }
 
@@ -126,15 +130,18 @@ function actualizarTabla() {
   mostrarTabla(ordenarTabla(leerFiltrar()));
 }
 
-function ocultarSelectsConcretos () {
+function ocultarSelectsConcretos() {
   campoSelectMeses.style.display = "none";
   campoSelectAños.style.display = "none";
 }
 
-function listaFiltradaTiempo (gastos) {
+function listaFiltradaTiempo(gastos) {
   const listaNueva = ordenarFechaRapida(gastos);
   const listaNuevaFiltrada = filtrarAño(listaNueva, Number(selectAños.value));
-  const listaNuevaFiltradaNueva = filtrarMes(listaNuevaFiltrada, Number(selectMeses.value));
+  const listaNuevaFiltradaNueva = filtrarMes(
+    listaNuevaFiltrada,
+    Number(selectMeses.value),
+  );
   return listaNuevaFiltradaNueva;
 }
 
@@ -209,24 +216,24 @@ function mostrarListaAños(añosLista) {
 }
 
 function filtrarAño(gastos, año) {
-  if (selectPeriodo.value === 'Año' || selectPeriodo.value === 'Mes') {
+  if (selectPeriodo.value === "Año" || selectPeriodo.value === "Mes") {
     const gastosFiltrados = gastos.filter(function (g) {
       return new Date(g.fecha).getFullYear() === año;
     });
-    return gastosFiltrados; 
+    return gastosFiltrados;
   } else {
     return gastos;
   }
 }
 
 function filtrarMes(gastos, mes) {
-  if (selectPeriodo.value === 'Mes') {
+  if (selectPeriodo.value === "Mes") {
     const gastosFiltrados = gastos.filter(function (g) {
       return new Date(g.fecha).getMonth() === mes;
-    })
+    });
     return gastosFiltrados;
   } else {
-    return gastos
+    return gastos;
   }
 }
 
@@ -308,13 +315,13 @@ selectOrdenar.addEventListener("change", function () {
   actualizarTabla();
 });
 
-selectAños.addEventListener('change', function () {
+selectAños.addEventListener("change", function () {
   mostrarTablaTotales();
-})
+});
 
-selectMeses.addEventListener('change', function () {
+selectMeses.addEventListener("change", function () {
   mostrarTablaTotales();
-})
+});
 
 document.addEventListener("keydown", function (evento) {
   if (evento.key === "Escape") {
@@ -369,4 +376,438 @@ selectPeriodo.addEventListener("change", function () {
     campoSelectAños.style.display = "flex";
     actualizarTabla();
   }
+});
+btnGastos.addEventListener("click", function () {
+  pestañaGastos.style.display = "flex";
+  pestañaIngresos.style.display = "none";
+  btnGastos.className = "pestañaActiva";
+  btnIngresos.className = "";
+});
+btnIngresos.addEventListener("click", function () {
+  pestañaIngresos.style.display = "flex";
+  pestañaGastos.style.display = "none";
+  btnIngresos.className = "pestañaActiva";
+  btnGastos.className = "";
+});
+
+///////////////////////INGRESOS///////////////////
+
+const formIngresos = document.getElementById("formularioIngresos");
+const descripcionIngreso = document.getElementById("descripcionIngreso");
+const montoIngresos = document.getElementById("montoIngreso");
+const errorAlertIngresos = document.getElementById("errorAlertIngresos");
+const tbodyIngresos = document.getElementById("tbodyIngresos");
+const dineroTotalIngresos = document.getElementById("dineroTotalGeneral");
+const dineroTotalMes = document.getElementById("totalIngresoMes");
+const ingresoMasAltoMes = document.getElementById("ingresoMasAltoMes");
+const noHayIngresos = document.getElementById("noHayIngresos");
+const selectFiltrarIngresosTiempo = document.getElementById(
+  "filtroTiempoHistorial",
+);
+const btnNuevoRecurrente = document.getElementById("btnNuevoRecurrente");
+const formIngresosRecurrentes = document.getElementById(
+  "formIngresoRecurrente",
+);
+const selectFrecuenciaRecurrente = document.getElementById(
+  "frecuenciaRecurrente",
+);
+const selectDiaSemanaRecurrente = document.getElementById(
+  "diaSemanaRecurrente",
+);
+const selectFechaMesRecurrente = document.getElementById(
+  "selectFechaMesRecurrente",
+);
+const btnCancelarRecurrente = document.getElementById("btnCancelarRecurrente");
+const inputDescripcionRecurrente = document.getElementById(
+  "descripcionRecurrente",
+);
+const inputMontoRecurrente = document.getElementById("montoRecurrente");
+const inputFechaRecurrente = document.getElementById("fechaMesRecurrente");
+const errorAlertRecurrentes = document.getElementById("errorAlertRecurrentes");
+const ingresosRecurrentesContainer = document.getElementById('recurrentesContainer');
+
+let ingresos = leerIngresos();
+let ingresosRecurrentes = leerIngresosRecurrentes();
+
+ingresosRecurrentes.forEach((recurrente) => {
+  generarIngresosRecurrentes(recurrente);
+})
+mostrarChipsIngresos(ingresosRecurrentes);
+mostrarTablaTotalesIngresos();
+
+function mostrarTablaIngresos(ingresosLista) {
+  tbodyIngresos.innerHTML = "";
+  ingresosLista.forEach((i) => {
+    const tr = document.createElement("tr");
+    const tdDescripcion = document.createElement("td");
+    tdDescripcion.textContent = i.descripcion;
+    const tdFecha = document.createElement("td");
+    tdFecha.textContent = new Date(i.fecha).toLocaleDateString();
+    const tdMonto = document.createElement("td");
+    tdMonto.textContent = i.monto.toFixed(2);
+    const tdBtnEliminar = document.createElement("td");
+    const btnEliminar = document.createElement("button");
+    btnEliminar.className = "btnEliminar";
+    btnEliminar.textContent = "X";
+
+    btnEliminar.addEventListener("click", function () {
+      ingresos = ingresos.filter(function (ingresosLista) {
+        return ingresosLista !== i;
+      });
+      guardarIngresos();
+      mostrarTablaTotalesIngresos();
+    });
+    tdBtnEliminar.appendChild(btnEliminar);
+
+    tr.appendChild(tdDescripcion);
+    tr.appendChild(tdFecha);
+    tr.appendChild(tdMonto);
+    tr.appendChild(tdBtnEliminar);
+    tbodyIngresos.appendChild(tr);
+  });
+  if (ingresosLista.length === 0) {
+    noHayIngresos.style.display = "";
+  } else {
+    noHayIngresos.style.display = "none";
+  }
+}
+
+function mostrarChipsIngresos(ingresosRecurrentesLista) {
+  ingresosRecurrentesContainer.innerHTML = ''
+  ingresosRecurrentesLista.forEach((recurrente) => {
+    const chipDiv = document.createElement('div');
+    chipDiv.className = 'chipContainer';
+    const descripcion = document.createElement('span');
+    descripcion.textContent = recurrente.descripcion;
+    const monto = document.createElement('span');
+    monto.textContent = `${recurrente.monto.toFixed(2)}$`;
+    const vencimiento = document.createElement('span');
+    vencimiento.className = 'chipFecha';
+    vencimiento.textContent = 'Próx: ' +  new Date(recurrente.vencimiento).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    const btnEliminar = document.createElement('button');
+    btnEliminar.className = 'btnEliminarRecurrente';
+    btnEliminar.textContent = 'X';
+    btnEliminar.addEventListener('click', function() {
+      ingresosRecurrentes = ingresosRecurrentes.filter((ingresosRecurrentesLista) => {
+        return ingresosRecurrentesLista !== recurrente;
+      })
+      guardarIngresosRecurrentes();
+      mostrarChipsIngresos(ingresosRecurrentes);
+    })
+    chipDiv.appendChild(descripcion);
+    chipDiv.appendChild(monto);
+    chipDiv.appendChild(vencimiento);
+    chipDiv.appendChild(btnEliminar);
+    ingresosRecurrentesContainer.appendChild(chipDiv);
+  })
+}
+
+function totalIngresos(ingresos) {
+  const suma = ingresos.reduce((acc, i) => acc + i.monto, 0);
+  return suma;
+}
+
+function mostrarTotalesIngresos() {
+  dineroTotalIngresos.textContent = `${totalIngresos(ingresos).toFixed(2)}$`;
+}
+
+function mostrarIngresosDelMes() {
+  dineroTotalMes.textContent = `${totalIngresos(filtrarMesIngresos(ingresos)).toFixed(2)}$`;
+}
+
+function ingresoMayorMes() {
+  if (listaMontosIngresos(filtrarMesIngresos(ingresos)).length === 0) {
+    return 0;
+  }
+  const mayorIngreso = Math.max(
+    ...listaMontosIngresos(filtrarMesIngresos(ingresos)),
+  );
+  return mayorIngreso;
+}
+
+function mostrarIngresoMayorMes() {
+  ingresoMasAltoMes.textContent = `${ingresoMayorMes(ingresos).toFixed(2)}$`;
+}
+
+function listaMontosIngresos(ingresosLista) {
+  const listaMontos = ingresosLista.map((i) => i.monto);
+  return listaMontos;
+}
+
+function mostrarTablaTotalesIngresos() {
+  actualizarTablaIngresos();
+  mostrarTotalesIngresos();
+  mostrarIngresosDelMes();
+  mostrarIngresoMayorMes();
+}
+
+function actualizarTablaIngresos() {
+  mostrarTablaIngresos(listaFiltradaHistorial(ingresos));
+}
+
+function guardarIngresos() {
+  const ingresosTexto = JSON.stringify(ingresos);
+  localStorage.setItem("ingresos", ingresosTexto);
+}
+
+function leerIngresos() {
+  try {
+    const ingresosTexto = localStorage.getItem("ingresos");
+    const ingresosOriginal = JSON.parse(ingresosTexto);
+    if (Array.isArray(ingresosOriginal) === false) {
+      return [];
+    }
+    return ingresosOriginal;
+  } catch (error) {
+    return [];
+  }
+}
+
+function guardarIngresosRecurrentes() {
+  const ingresosRecurrentesTexto = JSON.stringify(ingresosRecurrentes);
+  localStorage.setItem("recurrentes", ingresosRecurrentesTexto);
+}
+
+function leerIngresosRecurrentes() {
+  try {
+    const ingresosRecurrentesTexto = localStorage.getItem("recurrentes");
+    const ingresosRecurrentesOriginal = JSON.parse(ingresosRecurrentesTexto);
+    if (Array.isArray(ingresosRecurrentesOriginal) === false) {
+      return [];
+    }
+    return ingresosRecurrentesOriginal;
+  } catch (error) {
+    return [];
+  }
+}
+
+function filtrarMesIngresos(ingresosLista) {
+  const ahora = new Date();
+  const inicioMes = new Date(
+    ahora.getFullYear(),
+    ahora.getMonth(),
+    1,
+    0,
+    0,
+    0,
+    0,
+  ).getTime();
+
+  const ingresosPorMes = ingresosLista.filter(
+    (i) => i.fecha && i.fecha >= inicioMes,
+  );
+  return ingresosPorMes;
+}
+
+function filtrarSemanaIngresos(ingresosLista) {
+  const ahora = new Date();
+  const diaSemana = ahora.getDay();
+  const diasDesdeLunes = diaSemana === 0 ? 6 : diaSemana - 1;
+  const fechaDesdeLunes = new Date(
+    ahora.getFullYear(),
+    ahora.getMonth(),
+    ahora.getDate() - diasDesdeLunes,
+    0,
+    0,
+    0,
+    0,
+  ).getTime();
+  const ingresosPorSemana = ingresosLista.filter(
+    (i) => i.fecha >= fechaDesdeLunes,
+  );
+  return ingresosPorSemana;
+}
+
+function listaFiltradaHistorial(ingresosLista) {
+  if (selectFiltrarIngresosTiempo.value === "Semana") {
+    const historialFiltradoSemana = filtrarSemanaIngresos(ingresosLista);
+    return historialFiltradoSemana;
+  } else if (selectFiltrarIngresosTiempo.value === "Mes") {
+    const historialFiltradoMes = filtrarMesIngresos(ingresosLista);
+    return historialFiltradoMes;
+  }
+  return ingresosLista;
+}
+
+function mostrarOcultarFormRecurrente() {
+  formIngresosRecurrentes.style.display = "none";
+  formIngresos.style.display = "flex";
+  inputDescripcionRecurrente.value = "";
+  inputMontoRecurrente.value = "";
+  selectFrecuenciaRecurrente.value = "cadaMes";
+  selectFechaMesRecurrente.style.display = "inline-block";
+  selectDiaSemanaRecurrente.style.display = "none";
+  selectDiaSemanaRecurrente.value = "1";
+  inputFechaRecurrente.value = "";
+  errorAlertRecurrentes.textContent = "";
+}
+
+function calcularSiguienteVencimiento(vencimiento, frecuencia) {
+  const fecha = new Date(vencimiento);
+  if (frecuencia === "cadaMes") {
+    const siguienteFecha = new Date(
+      fecha.getFullYear(),
+      fecha.getMonth() + 1,
+      fecha.getDate(),
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    return siguienteFecha;
+  } else if (frecuencia === "cadaSemana") {
+    const siguienteFecha = new Date(
+      fecha.getFullYear(),
+      fecha.getMonth(),
+      fecha.getDate() + 7,
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    return siguienteFecha;
+  } else {
+    throw new Error("Frecuencia Rota");
+  }
+}
+
+function generarIngresosRecurrentes(recurrente) {
+  const hoy = Date.now();
+  let vencimientoActual = recurrente.vencimiento;
+  while (hoy >= vencimientoActual) {
+    const ingresoNuevo = {
+      descripcion: recurrente.descripcion,
+      monto: recurrente.monto,
+      fecha: vencimientoActual,
+    };
+    ingresos.push(ingresoNuevo);
+    guardarIngresos();
+    vencimientoActual = calcularSiguienteVencimiento(
+      vencimientoActual,
+      recurrente.frecuencia,
+    );
+    recurrente.vencimiento = vencimientoActual;
+    guardarIngresosRecurrentes();
+  }
+}
+
+formIngresos.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const montoNumber = Number(montoIngresos.value);
+  if (
+    Number.isNaN(montoNumber) ||
+    montoNumber <= 0 ||
+    montoNumber === Infinity
+  ) {
+    errorAlertIngresos.textContent = "Monto invalido";
+    return;
+  } else if (descripcionIngreso.value.trim() === "") {
+    errorAlertIngresos.textContent = "Descripcion invalida";
+    return;
+  }
+  const datosIngresos = {
+    descripcion: descripcionIngreso.value.trim(),
+    monto: montoNumber,
+    fecha: Date.now(),
+  };
+  ingresos.push(datosIngresos);
+  guardarIngresos();
+  descripcionIngreso.value = "";
+  montoIngresos.value = "";
+  errorAlertIngresos.textContent = "";
+
+  mostrarTablaTotalesIngresos();
+});
+
+selectFiltrarIngresosTiempo.addEventListener("change", function () {
+  actualizarTablaIngresos();
+});
+btnNuevoRecurrente.addEventListener("click", function () {
+  formIngresosRecurrentes.style.display = "flex";
+  formIngresos.style.display = "none";
+});
+selectFrecuenciaRecurrente.addEventListener("change", function () {
+  if (selectFrecuenciaRecurrente.value === "cadaSemana") {
+    selectDiaSemanaRecurrente.style.display = "inline-block";
+    selectFechaMesRecurrente.style.display = "none";
+  } else if (selectFrecuenciaRecurrente.value === "cadaMes") {
+    selectFechaMesRecurrente.style.display = "inline-block";
+    selectDiaSemanaRecurrente.style.display = "none";
+  }
+});
+formIngresosRecurrentes.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const montoNumber = Number(inputMontoRecurrente.value);
+  const fechaNumber = Number(inputFechaRecurrente.value);
+  const diaSemanaNumber = Number(selectDiaSemanaRecurrente.value);
+  if (
+    Number.isNaN(montoNumber) ||
+    montoNumber <= 0 ||
+    montoNumber === Infinity
+  ) {
+    errorAlertRecurrentes.textContent = "Monto invalido";
+    return;
+  } else if (inputDescripcionRecurrente.value.trim() === "") {
+    errorAlertRecurrentes.textContent = "Descripcion invalida";
+    return;
+  }
+  let ingresoRecurrenteDatos;
+  if (selectFrecuenciaRecurrente.value === "cadaMes") {
+    if (
+      Number.isInteger(fechaNumber) === false ||
+      fechaNumber > 28 ||
+      fechaNumber <= 0
+    ) {
+      errorAlertRecurrentes.textContent = "fecha invalida";
+      return;
+    }
+    const ahora = new Date();
+    const mesVencimiento =
+      fechaNumber >= ahora.getDate() ? ahora.getMonth() : ahora.getMonth() + 1;
+    const proximoVencimiento = new Date(
+      ahora.getFullYear(),
+      mesVencimiento,
+      fechaNumber,
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    ingresoRecurrenteDatos = {
+      descripcion: inputDescripcionRecurrente.value.trim(),
+      monto: montoNumber,
+      frecuencia: selectFrecuenciaRecurrente.value,
+      fecha: fechaNumber,
+      vencimiento: proximoVencimiento,
+    };
+  } else if (selectFrecuenciaRecurrente.value === "cadaSemana") {
+    const ahora = new Date();
+    let diferencia = diaSemanaNumber - ahora.getDay();
+    if (diferencia < 0) {
+      diferencia += 7;
+    }
+    const proximoVencimiento = new Date(
+      ahora.getFullYear(),
+      ahora.getMonth(),
+      diferencia + ahora.getDate(),
+      0,
+      0,
+      0,
+      0,
+    ).getTime();
+    ingresoRecurrenteDatos = {
+      descripcion: inputDescripcionRecurrente.value.trim(),
+      monto: montoNumber,
+      frecuencia: selectFrecuenciaRecurrente.value,
+      dia: selectDiaSemanaRecurrente.value,
+      vencimiento: proximoVencimiento,
+    };
+  }
+  ingresosRecurrentes.push(ingresoRecurrenteDatos);
+  guardarIngresosRecurrentes();
+  mostrarChipsIngresos(ingresosRecurrentes);
+  mostrarOcultarFormRecurrente();
+});
+btnCancelarRecurrente.addEventListener("click", function () {
+  mostrarOcultarFormRecurrente();
 });
