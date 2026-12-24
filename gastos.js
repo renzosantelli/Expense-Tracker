@@ -1,7 +1,9 @@
 const btnGastos = document.getElementById("btnGastos");
 const btnIngresos = document.getElementById("btnIngresos");
+const btnInicio = document.getElementById("btnInicio");
 const pestañaGastos = document.getElementById("pestañaGastos");
 const pestañaIngresos = document.getElementById("pestañaIngresos");
+const pestañaInicio = document.getElementById("pestañaInicio");
 const form = document.getElementById("formulario");
 const inputDescripcion = document.getElementById("descripcion");
 const inputMonto = document.getElementById("monto");
@@ -380,16 +382,27 @@ selectPeriodo.addEventListener("change", function () {
 btnGastos.addEventListener("click", function () {
   pestañaGastos.style.display = "flex";
   pestañaIngresos.style.display = "none";
+  pestañaInicio.style.display = "none";
   btnGastos.className = "pestañaActiva";
   btnIngresos.className = "";
+  btnInicio.className = "";
 });
 btnIngresos.addEventListener("click", function () {
   pestañaIngresos.style.display = "flex";
   pestañaGastos.style.display = "none";
+  pestañaInicio.style.display = "none";
   btnIngresos.className = "pestañaActiva";
   btnGastos.className = "";
+  btnInicio.className = "";
 });
-
+btnInicio.addEventListener("click", function () {
+  pestañaInicio.style.display = "flex";
+  pestañaGastos.style.display = "none";
+  pestañaIngresos.style.display = "none";
+  btnInicio.className = "pestañaActiva";
+  btnGastos.className = "";
+  btnIngresos.className = "";
+});
 ///////////////////////INGRESOS///////////////////
 
 const formIngresos = document.getElementById("formularioIngresos");
@@ -424,14 +437,16 @@ const inputDescripcionRecurrente = document.getElementById(
 const inputMontoRecurrente = document.getElementById("montoRecurrente");
 const inputFechaRecurrente = document.getElementById("fechaMesRecurrente");
 const errorAlertRecurrentes = document.getElementById("errorAlertRecurrentes");
-const ingresosRecurrentesContainer = document.getElementById('recurrentesContainer');
+const ingresosRecurrentesContainer = document.getElementById(
+  "recurrentesContainer",
+);
 
 let ingresos = leerIngresos();
 let ingresosRecurrentes = leerIngresosRecurrentes();
 
 ingresosRecurrentes.forEach((recurrente) => {
   generarIngresosRecurrentes(recurrente);
-})
+});
 mostrarChipsIngresos(ingresosRecurrentes);
 mostrarTablaTotalesIngresos();
 
@@ -473,33 +488,40 @@ function mostrarTablaIngresos(ingresosLista) {
 }
 
 function mostrarChipsIngresos(ingresosRecurrentesLista) {
-  ingresosRecurrentesContainer.innerHTML = ''
+  ingresosRecurrentesContainer.innerHTML = "";
   ingresosRecurrentesLista.forEach((recurrente) => {
-    const chipDiv = document.createElement('div');
-    chipDiv.className = 'chipContainer';
-    const descripcion = document.createElement('span');
+    const chipDiv = document.createElement("div");
+    chipDiv.className = "chipContainer";
+    const descripcion = document.createElement("span");
     descripcion.textContent = recurrente.descripcion;
-    const monto = document.createElement('span');
+    const monto = document.createElement("span");
     monto.textContent = `${recurrente.monto.toFixed(2)}$`;
-    const vencimiento = document.createElement('span');
-    vencimiento.className = 'chipFecha';
-    vencimiento.textContent = 'Próx: ' +  new Date(recurrente.vencimiento).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
-    const btnEliminar = document.createElement('button');
-    btnEliminar.className = 'btnEliminarRecurrente';
-    btnEliminar.textContent = 'X';
-    btnEliminar.addEventListener('click', function() {
-      ingresosRecurrentes = ingresosRecurrentes.filter((ingresosRecurrentesLista) => {
-        return ingresosRecurrentesLista !== recurrente;
-      })
+    const vencimiento = document.createElement("span");
+    vencimiento.className = "chipFecha";
+    vencimiento.textContent =
+      "Próx: " +
+      new Date(recurrente.vencimiento).toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "short",
+      });
+    const btnEliminar = document.createElement("button");
+    btnEliminar.className = "btnEliminarRecurrente";
+    btnEliminar.textContent = "X";
+    btnEliminar.addEventListener("click", function () {
+      ingresosRecurrentes = ingresosRecurrentes.filter(
+        (ingresosRecurrentesLista) => {
+          return ingresosRecurrentesLista !== recurrente;
+        },
+      );
       guardarIngresosRecurrentes();
       mostrarChipsIngresos(ingresosRecurrentes);
-    })
+    });
     chipDiv.appendChild(descripcion);
     chipDiv.appendChild(monto);
     chipDiv.appendChild(vencimiento);
     chipDiv.appendChild(btnEliminar);
     ingresosRecurrentesContainer.appendChild(chipDiv);
-  })
+  });
 }
 
 function totalIngresos(ingresos) {
