@@ -65,7 +65,7 @@ main {
   gap: 1rem;
 }
 .gastos {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 1rem;
 }
@@ -445,4 +445,114 @@ tbody tr:hover {
 .chipContainer span:not(:first-child) {
   white-space: nowrap;
   flex-shrink: 0;
+}
+/* Variables y fondo: solo cuando Inicio está activa */
+body:has(#btnInicio.pestañaActiva) {
+  --fondo: #0b231e;
+  --tinta: #f1f7f4;
+  --texto-suave: #a7c4ba;
+  --tarjeta: #12332b;
+  --borde: #1d453a;
+  --verde: #6ee7a8;
+  --rojo: #ff9b7a;
+  min-height: 100vh;
+}
+
+/* Botones de arriba */
+body:has(#btnInicio.pestañaActiva) .buttonsPestaña,
+body:has(#btnInicio.pestañaActiva) .buttonsPestaña button {
+  background-color: var(--tarjeta);
+  color: var(--tinta);
+}
+body:has(#btnInicio.pestañaActiva) .pestañaActiva {
+  background-color: var(--verde) !important;
+  color: var(--fondo);
+}
+
+/* Layout */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.inicio ul,
+.inicio p {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.metricasGenerales {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Tarjetas */
+.balancesTotales,
+.metricasMes,
+.comparativaMeses,
+.topCategoriasGasto,
+.ultimosMovimientos,
+.proximosIngresos {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+.inicio .tituloCaja {
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+#mesActualInicio,
+#mensajeAhorro,
+#rangoDeComparacion {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+/* Tarjeta de balance total */
+.balancesTotales {
+  background: var(--verde);
+  color: var(--fondo);
+}
+.balancesTotales .tituloCaja {
+  color: var(--fondo);
+}
+#balanceTotal {
+  font-family: "DM Mono", monospace;
+  font-size: 2.75rem;
+  font-weight: 500;
+}
+#balanceEstado {
+  display: inline-block;
+  background: var(--fondo);
+  color: var(--verde);
+  border-radius: 3rem;
+  padding: 0.1rem 0.7rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Números */
+#ingresoTotalMes,
+#gastoTotalMes,
+#balanceTotalMes,
+#tasaAhorroMes,
+#comparacionMeses {
+  font-family: "DM Mono", monospace;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+#ingresoTotalMes,
+#balanceTotalMes,
+#comparacionMeses {
+  color: var(--verde);
+}
+#gastoTotalMes {
+  color: var(--rojo);
 }
