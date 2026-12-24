@@ -13,11 +13,83 @@
     <header>
       <h1>Expense Tracker</h1>
       <div class="buttonsPestaña">
-        <button class="pestañaActiva" id="btnGastos">Gastos</button>
+        <button class="pestañaActiva" id="btnInicio">inicio</button>
+        <button id="btnGastos">Gastos</button>
         <button id="btnIngresos">Ingresos</button>
       </div>
     </header>
     <main>
+      <section class="inicio" id="pestañainicio">
+        <p id="mesActualInicio">Mes actual·</p>
+        <div class="balancesTotales">
+          <ul>
+            <li class="tituloCaja">Balance Total</li>
+            <li id="balanceTotal">0.00$</li>
+            <li id="balanceEstado">Positivo</li>
+            <li>Todo tu historial: ingresos - gastos</li>
+          </ul>
+        </div>
+        <div class="metricasGenerales" id="metricasGenerales">
+          <div class="metricasMes">
+            <ul>
+              <li class="tituloCaja">Ingresos del Mes</li>
+              <li id="ingresoTotalMes">0.00$</li>
+            </ul>
+          </div>
+          <div class="metricasMes">
+            <ul>
+              <li class="tituloCaja">Gastos del Mes</li>
+              <li id="gastoTotalMes">0.00$</li>
+            </ul>
+          </div>
+          <div class="metricasMes">
+            <ul>
+              <li class="tituloCaja">Balance del Mes</li>
+              <li id="balanceTotalMes">0.00$</li>
+            </ul>
+          </div>
+          <div class="metricasMes">
+            <ul>
+              <li class="tituloCaja">Tasa de Ahorro</li>
+              <li id="tasaAhorroMes">0%</li>
+              <li id="mensajeAhorro">de tus ingresos se conserva</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comparativaMeses" id="comparativaMeses">
+            <ul>
+              <li class="tituloCaja">Gastos vs Mes Anterior</li>
+              <li id="comparacionMeses">0%</li>
+              <li id="rangoDeComparacion"></li>
+            </ul>
+        </div>
+        <div class="topCategoriasGasto">
+          <ul>
+            <li class="tituloCaja">Top Categorias de Gasto</li>
+            <li id="topCategoriasGastoContainer">
+              <ul id="categoriasTop"></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="ultimosMovimientos">
+          <ul>
+            <li class="tituloCaja">Ultimos Movimientos</li>
+            <li id="ultimosMovimientosContainer">
+              <ul id="ultimosMovimientos"></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="proximosIngresos">
+          <ul>
+            <li class="tituloDiv">Proximos Ingresos</li>
+            <li id="proximosIngresosContainer">
+              <ul id="proximosIngresos"></ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+
       <section class="gastos" id="pestañaGastos">
         <section class="totales">
           <ul>
