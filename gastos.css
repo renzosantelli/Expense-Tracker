@@ -542,7 +542,7 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
 #ingresoTotalMes,
 #gastoTotalMes,
 #balanceTotalMes,
-#tasaAhorroMes,
+#tasaAhorro,
 #comparacionMeses {
   font-family: "DM Mono", monospace;
   font-size: 1.5rem;
