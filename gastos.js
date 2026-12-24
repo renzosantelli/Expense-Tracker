@@ -402,7 +402,9 @@ btnInicio.addEventListener("click", function () {
   btnInicio.className = "pestañaActiva";
   btnGastos.className = "";
   btnIngresos.className = "";
+  mostrarBalanceTotal();
 });
+
 ///////////////////////INGRESOS///////////////////
 
 const formIngresos = document.getElementById("formularioIngresos");
@@ -833,3 +835,26 @@ formIngresosRecurrentes.addEventListener("submit", function (e) {
 btnCancelarRecurrente.addEventListener("click", function () {
   mostrarOcultarFormRecurrente();
 });
+
+//////////////////////////////INICIO////////////////////////
+
+const balanceTotal = document.getElementById('balanceTotal');
+const balanceEstado = document.getElementById('balanceEstado');
+
+mostrarBalanceTotal();
+
+function balanceTotalCalculo() {
+  const gastosTotal = totales(gastos);
+  const ingresosTotal = totalIngresos(ingresos);
+  const sumaBalance = ingresosTotal - gastosTotal;
+  return sumaBalance
+}
+function mostrarBalanceTotal() {
+  const balance = balanceTotalCalculo();
+  balanceTotal.textContent = `${balance.toFixed(2)}$`;
+  if (balance >= 0) {
+    balanceEstado.textContent = 'Positivo'
+  } else {
+    balanceEstado.textContent = 'Negativo';
+  }
+}
