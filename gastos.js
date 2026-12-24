@@ -280,6 +280,24 @@ function mostrarCategorias(categoriaLista) {
   });
 }
 
+function filtrarMesGastos(gastosLista) {
+  const ahora = new Date();
+  const inicioMes = new Date(
+    ahora.getFullYear(),
+    ahora.getMonth(),
+    1,
+    0,
+    0,
+    0,
+    0,
+  ).getTime();
+
+  const gastosPorMes = gastosLista.filter(
+    (g) => g.fecha && g.fecha >= inicioMes,
+  );
+  return gastosPorMes;
+}
+
 form.addEventListener("submit", function (e) {
   e.preventDefault();
   const montoNumber = Number(inputMonto.value);
@@ -402,7 +420,7 @@ btnInicio.addEventListener("click", function () {
   btnInicio.className = "pestañaActiva";
   btnGastos.className = "";
   btnIngresos.className = "";
-  mostrarBalanceTotal();
+  mostrarInicio();
 });
 
 ///////////////////////INGRESOS///////////////////
@@ -840,8 +858,21 @@ btnCancelarRecurrente.addEventListener("click", function () {
 
 const balanceTotal = document.getElementById('balanceTotal');
 const balanceEstado = document.getElementById('balanceEstado');
+const ingresosMes = document.getElementById('ingresoTotalMes');
+const gastosMes = document.getElementById('gastoTotalMes');
+const balanceMes = document.getElementById('balanceTotalMes');
+const tasaAhorro = document.getElementById('tasaAhorro');
+const mensajeAhorro = document.getElementById('mensajeAhorro');
 
-mostrarBalanceTotal();
+mostrarInicio();
+
+function mostrarInicio() {
+  mostrarBalanceTotal();
+  ingresosTotalesMes();
+  gastosTotalesMes();
+  mostrarBalanceMes();
+  mostrarTasaDeAhorro();
+}
 
 function balanceTotalCalculo() {
   const gastosTotal = totales(gastos);
@@ -856,5 +887,55 @@ function mostrarBalanceTotal() {
     balanceEstado.textContent = 'Positivo'
   } else {
     balanceEstado.textContent = 'Negativo';
+  }
+}
+function ingresosTotalesMes() {
+  ingresosMes.textContent = `${totalIngresos(filtrarMesIngresos(ingresos)).toFixed(2)}$`;
+}
+function gastosTotalesMes() {
+  gastosMes.textContent = `${totales(filtrarMesGastos(gastos)).toFixed(2)}$`;
+}
+function balanceMesCalculo() {
+  const ingresosMes = totalIngresos(filtrarMesIngresos(ingresos));
+  const gastosMes = totales(filtrarMesGastos(gastos));
+  const sumaBalanceMes = ingresosMes - gastosMes;
+  return sumaBalanceMes;
+}
+function mostrarBalanceMes() {
+  const balanceTotalMes = balanceMesCalculo();
+  if (balanceTotalMes === 0) {
+    balanceMes.textContent = '0.00$';
+    balanceMes.style.color = '#6ee7a8';
+  } else if (balanceTotalMes < 0) {
+    balanceMes.style.color = '#ff9b7a';
+    balanceMes.textContent = `${balanceTotalMes.toFixed(2)}$`;
+  } else {
+    balanceMes.textContent = `${balanceTotalMes.toFixed(2)}$`;
+    balanceMes.style.color = '#6ee7a8';
+  }
+}
+function tasaDeAhorro() {
+  const gastosTotal = totales(gastos);
+  const ingresosTotal = totalIngresos(ingresos);
+  if (gastosTotal > ingresosTotal) {
+   return 'deficit';
+  } else if(ingresosTotal === 0 && gastosTotal === 0) {
+    return 'sinMovimientos';
+  } else {
+    const tasaTotal = (((ingresosTotal - gastosTotal) / ingresosTotal) * 100);
+    return tasaTotal;
+  }
+}
+function mostrarTasaDeAhorro() {
+  const tasaTotal = tasaDeAhorro();
+  if (tasaTotal === 'deficit') {
+    tasaAhorro.textContent = '0%';
+    mensajeAhorro.textContent = 'No se conserva nada';
+  } else if (tasaTotal === 'sinMovimientos') {
+    tasaAhorro.textContent = '0%';
+    mensajeAhorro.textContent = 'No hay movimientos'
+  } else {
+    tasaAhorro.textContent = `${tasaTotal.toFixed(2)}%`;  
+    mensajeAhorro.textContent = 'de tus ingresos se conserva un';
   }
 }
