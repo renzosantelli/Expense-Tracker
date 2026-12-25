@@ -866,6 +866,7 @@ const mensajeAhorro = document.getElementById('mensajeAhorro');
 const mensajeMesActualInicio = document.getElementById('mesActualInicio');
 const comparacionMeses = document.getElementById('comparacionMeses');
 const mensajeComparacion = document.getElementById('rangoDeComparacion');
+const categoriasTopContainer = document.getElementById('categoriasTop');
 
 mostrarInicio();
 
@@ -877,6 +878,7 @@ function mostrarInicio() {
   mostrarTasaDeAhorro();
   calculoMesActualInicio();
   mostrarComparacionMes();
+  mostrarTopCategorias();
 }
 
 function balanceTotalCalculo() {
@@ -1004,4 +1006,34 @@ function llamarTotalCategoria(categorias, gastos) {
 }
 function ordenarTopCategorias(categoriasLista) {  
   return categoriasLista.sort((a, b) => b.suma - a.suma).slice(0, 3);
+}
+function mostrarTopCategorias() {
+  const resumenes = llamarTotalCategoria(categorias, filtrarMesGastos(gastos));
+  const topCategorias = ordenarTopCategorias(resumenes);
+  const totalMes = totales(filtrarMesGastos(gastos));
+  categoriasTopContainer.innerHTML = '';
+  topCategorias.forEach((resumen) => {
+    if (resumen.suma === 0){
+      return;
+    }
+    const liCategoria = document.createElement('li');
+    const divFilaTop = document.createElement('div');
+    divFilaTop.className = 'filaTop';
+    const nombreCategoria = document.createElement('span');
+    nombreCategoria.textContent = resumen.nombre;
+    const porcentajeCategoria = document.createElement('span');
+    const porcentaje = ((resumen.suma / totalMes) * 100);
+    porcentajeCategoria.textContent = `${porcentaje.toFixed(0)}%`;
+    const divRiel = document.createElement('div');
+    divRiel.className = 'riel';
+    const divRelleno = document.createElement('div');
+    divRelleno.className = 'relleno';
+    divRelleno.style.width = `${porcentaje}%`;
+    divFilaTop.appendChild(nombreCategoria);
+    divFilaTop.appendChild(porcentajeCategoria);
+    divRiel.appendChild(divRelleno);
+    liCategoria.appendChild(divFilaTop);
+    liCategoria.appendChild(divRiel);
+    categoriasTopContainer.appendChild(liCategoria);
+  });
 }
