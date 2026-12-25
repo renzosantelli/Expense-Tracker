@@ -571,7 +571,6 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   background-color: var(--verde);
   border-radius: 1rem;
 }
-/* Últimos movimientos */
 #ultimosMovimientos li {
   display: flex;
   justify-content: space-between;
@@ -616,4 +615,23 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
 .movIngreso .movEtiqueta {
   border-color: var(--verde);
   color: var(--verde);
+}
+#proximosIngresos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+  align-items: center;
+}
+#proximosIngresos li:last-child {
+  border-bottom: none;
+}
+.recMonto {
+  font-family: "DM Mono", monospace;
+  color: var(--verde);
+}
+#recVencimiento {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
 }
