@@ -869,6 +869,8 @@ const mensajeComparacion = document.getElementById('rangoDeComparacion');
 const categoriasTopContainer = document.getElementById('categoriasTop');
 const ultimosMovimientosContainer = document.getElementById('ultimosMovimientos');
 const mensajeRecientes = document.getElementById('mensajeMovimientos');
+const proximosRecurrentes = document.getElementById('proximosIngresos');
+const mensajeProximosIngresos = document.getElementById('mensajeProximosRecurrentes');
 
 mostrarInicio();
 
@@ -882,6 +884,7 @@ function mostrarInicio() {
   mostrarComparacionMes();
   mostrarTopCategorias();
   mostrarUltimosMovimientos();
+  mostrarProximosRecurrentes();
 }
 
 function balanceTotalCalculo() {
@@ -1089,3 +1092,37 @@ function mostrarUltimosMovimientos() {
     ultimosMovimientosContainer.appendChild(li);
   });
 }
+function calcularProximosIngresos(recurrentesLista) {
+  const recurrentesOrdenados = recurrentesLista.slice().sort((a, b) => a.vencimiento - b.vencimiento);
+   return recurrentesOrdenados.slice(0, 2);
+}
+function mostrarProximosRecurrentes() {
+  const recurrentes = calcularProximosIngresos(ingresosRecurrentes);
+  proximosRecurrentes.innerHTML = '';
+  if (recurrentes.length === 0) {
+    mensajeProximosIngresos.textContent = 'No hay ingresos programados';
+    return;
+  }
+    recurrentes.forEach((recurrente) => {
+      const li = document.createElement('li');
+      const divBloqueIzq = document.createElement('div');
+      divBloqueIzq.className = 'bloqueIzquierda';
+      const spanDescripcion = document.createElement('span');
+      spanDescripcion.textContent = recurrente.descripcion;
+      const spanVencimiento = document.createElement('span');
+      spanVencimiento.className = 'recVencimiento';
+      spanVencimiento.textContent = `Próx: ${new Date(recurrente.vencimiento).toLocaleDateString("es-ES", { day: "numeric", month: "short"})}`;
+      const divBloqueDcha = document.createElement('div');
+      divBloqueDcha.className = 'bloqueDcha';
+      const spanMonto = document.createElement('span');
+      spanMonto.className = 'recMonto';
+      spanMonto.textContent = `+${recurrente.monto.toFixed(2)}$`;
+      
+      divBloqueIzq.appendChild(spanDescripcion);
+      divBloqueIzq.appendChild(spanVencimiento);
+      divBloqueDcha.appendChild(spanMonto);
+      li.appendChild(divBloqueIzq);
+      li.appendChild(divBloqueDcha);
+      proximosRecurrentes.appendChild(li);
+    })
+  }
