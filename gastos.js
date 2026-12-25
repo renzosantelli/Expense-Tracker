@@ -867,6 +867,8 @@ const mensajeMesActualInicio = document.getElementById('mesActualInicio');
 const comparacionMeses = document.getElementById('comparacionMeses');
 const mensajeComparacion = document.getElementById('rangoDeComparacion');
 const categoriasTopContainer = document.getElementById('categoriasTop');
+const ultimosMovimientosContainer = document.getElementById('ultimosMovimientos');
+const mensajeRecientes = document.getElementById('mensajeMovimientos');
 
 mostrarInicio();
 
@@ -879,6 +881,7 @@ function mostrarInicio() {
   calculoMesActualInicio();
   mostrarComparacionMes();
   mostrarTopCategorias();
+  mostrarUltimosMovimientos();
 }
 
 function balanceTotalCalculo() {
@@ -1039,7 +1042,50 @@ function mostrarTopCategorias() {
 }
 function calcularUltimosMoviementos(gastosLista, ingresosLista) {
   const gastosTipo = gastosLista.map((gasto) => ({...gasto ,tipo: 'gasto'}));
-  const ingresosTipo = ingresosLista.map((ingreso) => ({...ingreso, tipo: 'ingreso'}));
+  const ingresosTipo = ingresosLista.map((ingreso) => ({...ingreso, tipo: 'Ingreso'}));
   const movimientos = [...gastosTipo, ...ingresosTipo];
   return movimientos.sort((a, b) => b.fecha - a.fecha).slice(0, 5);
+}
+function mostrarUltimosMovimientos() {
+  const movimientos = calcularUltimosMoviementos(gastos, ingresos);
+  ultimosMovimientosContainer.innerHTML = '';
+  if (movimientos.length === 0) {
+    mensajeRecientes.textContent = 'No hay movimientos';
+    return;
+  }
+  movimientos.forEach(movimiento => {
+    const li = document.createElement('li');
+    const divBloqueIzq = document.createElement('div');
+    divBloqueIzq.className = 'bloqueIzquierda';
+    const spanDescripcion = document.createElement('span');
+    spanDescripcion.className = 'movDescripcion';
+    spanDescripcion.textContent = movimiento.descripcion;
+    const spanEtiqueta = document.createElement('span');
+    spanEtiqueta.className = 'movEtiqueta';
+    const divBloqueDcha = document.createElement('div');
+    divBloqueDcha.className = 'bloqueDcha';
+    const spanMonto = document.createElement('span');
+    spanMonto.className = 'movMonto';
+    const spanFecha = document.createElement('span');
+    spanFecha.className = 'movFecha';
+    spanFecha.textContent = `${new Date(movimiento.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}`;
+
+    if (movimiento.tipo === 'Ingreso') {
+      li.className = 'movIngreso';
+      spanEtiqueta.textContent = movimiento.tipo;
+      spanMonto.textContent = `+${movimiento.monto.toFixed(2)}$`;
+    } else {
+      li.className = 'movGasto';
+      spanEtiqueta.textContent = movimiento.categoria;
+      spanMonto.textContent = `-${movimiento.monto.toFixed(2)}$`;
+    }
+
+    divBloqueIzq.appendChild(spanDescripcion);
+    divBloqueIzq.appendChild(spanEtiqueta);
+    divBloqueDcha.appendChild(spanMonto);
+    divBloqueDcha.appendChild(spanFecha);
+    li.appendChild(divBloqueIzq)
+    li.appendChild(divBloqueDcha);
+    ultimosMovimientosContainer.appendChild(li);
+  });
 }
