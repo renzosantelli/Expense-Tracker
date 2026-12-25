@@ -1037,3 +1037,9 @@ function mostrarTopCategorias() {
     categoriasTopContainer.appendChild(liCategoria);
   });
 }
+function calcularUltimosMoviementos(gastosLista, ingresosLista) {
+  const gastosTipo = gastosLista.map((gasto) => ({...gasto ,tipo: 'gasto'}));
+  const ingresosTipo = ingresosLista.map((ingreso) => ({...ingreso, tipo: 'ingreso'}));
+  const movimientos = [...gastosTipo, ...ingresosTipo];
+  return movimientos.sort((a, b) => b.fecha - a.fecha).slice(0, 5);
+}
