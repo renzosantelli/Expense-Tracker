@@ -571,3 +571,49 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   background-color: var(--verde);
   border-radius: 1rem;
 }
+/* Últimos movimientos */
+#ultimosMovimientos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+#ultimosMovimientos li:last-child {
+  border-bottom: none;
+}
+.bloqueIzquierda,
+.bloqueDcha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+.bloqueDcha {
+  align-items: flex-end;
+}
+.movEtiqueta {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 3rem;
+  border: 1px solid transparent;
+  background-color: var(--fondo);
+  color: var(--texto-suave);
+}
+.movMonto {
+  font-family: "DM Mono", monospace;
+}
+.movFecha {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+.movGasto .movMonto {
+  color: var(--rojo);
+}
+.movIngreso .movMonto {
+  color: var(--verde);
+}
+.movIngreso .movEtiqueta {
+  border-color: var(--verde);
+  color: var(--verde);
+}
