@@ -1099,6 +1099,7 @@ function calcularProximosIngresos(recurrentesLista) {
 function mostrarProximosRecurrentes() {
   const recurrentes = calcularProximosIngresos(ingresosRecurrentes);
   proximosRecurrentes.innerHTML = '';
+  mensajeProximosIngresos.textContent = '';
   if (recurrentes.length === 0) {
     mensajeProximosIngresos.textContent = 'No hay ingresos programados';
     return;
