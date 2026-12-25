@@ -1,46 +1,50 @@
 # Expense Tracker
 
-A lightweight, fast, and responsive personal finance web application designed to help you log, categorize, and analyze your daily expenses directly from your browser.
+A personal finance web app to track expenses and income, and see where you stand at a glance. No accounts, no frameworks: your data stays in your browser.
 
-🔗 **[Live Demo — Try Expense Tracker here](https://renzosantelli.github.io/Expense-Tracker/)**
+🔗 **[Live Demo](https://renzosantelli.github.io/Expense-Tracker/)**
 
----
+> The interface is in Spanish.
 
-## 🚀 What It Does
+## Features
 
-Expense Tracker provides an intuitive interface to keep full control over your personal spending without needing an account or an internet connection after loading:
+### 🏠 Home (Inicio)
+- All-time balance, marked as positive or negative
+- This month's income, expenses and balance
+- Savings rate over your whole history
+- Spending compared with the same days of last month
+- Top 3 spending categories this month
+- Latest 5 movements (income and expenses)
+- Next 2 upcoming recurring incomes
 
-* **Real-Time Expense Logging:** Quickly add expenses with a description, amount, and category, featuring input validation to prevent invalid entries.
-* **Dynamic Totals & Breakdowns:** Automatically calculates your overall spending and displays a category-by-category breakdown that updates dynamically based on your active time filters.
-* **Custom Categories:** Comes with default categories (*Ocio*, *Comida*) and allows you to create and save your own custom categories on the fly.
-* **Advanced Filtering & Sorting:**
-  * Filter expenses by category.
-  * Sort entries by creation order, highest-to-lowest amount, or lowest-to-highest amount.
-  * Filter by quick time ranges (*All time*, *This Week*, *This Month*) or drill down into specific **Months** and **Years**.
-* **Keyboard Shortcuts:** Built for speed with built-in keyboard navigation:
-  * `Alt + A`: Focus the Description input.
-  * `Alt + S`: Focus the Amount input.
-  * `Esc`: Clear all form inputs and error alerts.
-* **Local Persistence:** Uses the browser's `localStorage` API so all your expenses and custom categories remain saved across sessions.
+### 💸 Expenses (Gastos)
+- Add expenses with description, amount and category, with input validation
+- Create your own categories
+- Totals overall and by category
+- Filter by category, this week, this month, or a specific month or year
+- Sort by creation order or amount
 
----
+### 💰 Income (Ingresos)
+- Add one-off incomes
+- Weekly or monthly recurring incomes, added automatically when you open the app (including any you missed)
+- Total income, this month's total and highest income of the month
+- History filtered by all time, this week or this month
 
-## 🎨 How It Is Designed
+## Keyboard shortcuts (Expenses)
 
-The project is built using pure, dependency-free web technologies with a focus on clean architecture, accessibility, and modern UI principles:
+| Shortcut | Action |
+|---|---|
+| `Alt + A` | Focus the description field |
+| `Alt + S` | Focus the amount field |
+| `Esc` | Clear the form and error message |
 
-* **Tech Stack:** Semantic **HTML5**, modern **CSS3**, and **Vanilla JavaScript (ES6+)**—zero external frameworks or libraries required.
-* **Visual & UI Design:**
-  * Clean, card-based layout centered on a soft neutral background (`#eef1f5`) with crisp white surfaces and subtle elevation.
-  * High-contrast typography pairing **Instrument Sans** for clean UI readability and **DM Mono** (with `tabular-nums`) for aligned financial figures.
-  * Responsive Flexbox layout that adapts seamlessly from desktop screens down to mobile devices.
-* **Accessibility & UX:** Proper ARIA/semantic table structures, clear `:focus-visible` states, `inputmode="decimal"` for mobile numeric keypads, and instant visual feedback.
+## Built with
 
----
+- HTML, CSS and vanilla JavaScript
+- `localStorage` for persistence
+- Responsive layout, with a dark theme for the Home tab
+- Instrument Sans and DM Mono from Google Fonts
 
-## 👨‍💻 Author
+## Author
 
-Developed by **Renzo Santelli**.
-
-* **GitHub:** [@renzosantelli](https://github.com/renzosantelli)
-* **Live Project:** [https://renzosantelli.github.io/Expense-Tracker/](https://renzosantelli.github.io/Expense-Tracker/)
+**Renzo Santelli** · [@renzosantelli](https://github.com/renzosantelli)
