@@ -940,7 +940,7 @@ function mostrarTasaDeAhorro() {
     tasaAhorro.textContent = '0%';
     mensajeAhorro.textContent = 'No hay movimientos'
   } else {
-    tasaAhorro.textContent = `${tasaTotal.toFixed(2)}%`;  
+    tasaAhorro.textContent = `${tasaTotal.toFixed(0)}%`;  
     mensajeAhorro.textContent = 'de tus ingresos se conserva un';
   }
 }
@@ -981,12 +981,12 @@ function mostrarComparacionMes() {
     comparacionMeses.textContent = '0%'
   } else if (comparacionTotal < 0){
     mensajeComparacion.textContent = 'Gastas menos que en los mismos días del mes pasado';
-    comparacionMeses.textContent = `${comparacionTotal}%`
+    comparacionMeses.textContent = `${comparacionTotal.toFixed(0)}%`
   } else if (comparacionTotal > 0) {
     mensajeComparacion.textContent = 'Gastas más que en los mismos días del mes pasado';
-    comparacionMeses.textContent = `${comparacionTotal}%`
+    comparacionMeses.textContent = `${comparacionTotal.toFixed(0)}%`
   } else if (comparacionTotal === 0) {
     mensajeComparacion.textContent = 'Gastas lo mismo que en los mismos días del mes pasado';
-    comparacionMeses.textContent = `${comparacionTotal}%`
+    comparacionMeses.textContent = `${comparacionTotal.toFixed(0)}%`
   }
 }
