@@ -863,6 +863,7 @@ const gastosMes = document.getElementById('gastoTotalMes');
 const balanceMes = document.getElementById('balanceTotalMes');
 const tasaAhorro = document.getElementById('tasaAhorro');
 const mensajeAhorro = document.getElementById('mensajeAhorro');
+const mensajeMesActualInicio = document.getElementById('mesActualInicio');
 
 mostrarInicio();
 
@@ -872,6 +873,7 @@ function mostrarInicio() {
   gastosTotalesMes();
   mostrarBalanceMes();
   mostrarTasaDeAhorro();
+  calculoMesActualInicio();
 }
 
 function balanceTotalCalculo() {
@@ -938,4 +940,8 @@ function mostrarTasaDeAhorro() {
     tasaAhorro.textContent = `${tasaTotal.toFixed(2)}%`;  
     mensajeAhorro.textContent = 'de tus ingresos se conserva un';
   }
+}
+function calculoMesActualInicio() {
+  const ahora = new Date();
+  mensajeMesActualInicio.textContent = `Mes actual · ${new Date(ahora).toLocaleDateString('es-ES', {month: 'long'})}`
 }
