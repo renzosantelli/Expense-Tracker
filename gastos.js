@@ -990,3 +990,18 @@ function mostrarComparacionMes() {
     comparacionMeses.textContent = `${comparacionTotal.toFixed(0)}%`
   }
 }
+function llamarTotalCategoria(categorias, gastos) {
+  const categoriasResumen = [];
+  categorias.forEach((categoria) => {
+    const sumaCategoria = totalesCategoria(filtrarMesGastos(gastos), categoria);
+    const resumen = {
+      suma: sumaCategoria,
+      nombre: categoria,
+    }
+    categoriasResumen.push(resumen);
+  })
+  return categoriasResumen;
+}
+function ordenarTopCategorias(categoriasLista) {  
+  return categoriasLista.sort((a, b) => b.suma - a.suma).slice(0, 3);
+}
