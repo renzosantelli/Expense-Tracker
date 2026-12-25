@@ -864,6 +864,8 @@ const balanceMes = document.getElementById('balanceTotalMes');
 const tasaAhorro = document.getElementById('tasaAhorro');
 const mensajeAhorro = document.getElementById('mensajeAhorro');
 const mensajeMesActualInicio = document.getElementById('mesActualInicio');
+const comparacionMeses = document.getElementById('comparacionMeses');
+const mensajeComparacion = document.getElementById('rangoDeComparacion');
 
 mostrarInicio();
 
@@ -874,6 +876,7 @@ function mostrarInicio() {
   mostrarBalanceMes();
   mostrarTasaDeAhorro();
   calculoMesActualInicio();
+  mostrarComparacionMes();
 }
 
 function balanceTotalCalculo() {
@@ -944,4 +947,46 @@ function mostrarTasaDeAhorro() {
 function calculoMesActualInicio() {
   const ahora = new Date();
   mensajeMesActualInicio.textContent = `Mes actual · ${new Date(ahora).toLocaleDateString('es-ES', {month: 'long'})}`
+}
+function filtrarMesAnteriorGastos(gastosLista) {
+  const ahora = new Date();
+  const inicioMesAnterior = new Date(
+    ahora.getFullYear(),
+    ahora.getMonth() - 1,
+    1,
+  )
+  const ultimoDiaMes = new Date(
+    ahora.getFullYear(),
+    ahora.getMonth() - 1,
+    ahora.getDate() + 1,
+  )
+  const inicioMesActual = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+  const limite = Math.min(ultimoDiaMes, inicioMesActual);
+  const gastosFiltradosMes = gastosLista.filter((g) => g.fecha >= inicioMesAnterior && g.fecha < limite);
+  return gastosFiltradosMes;
+}
+function calcularComparacionMes() {
+  const gastosTotal = totales(filtrarMesGastos(gastos));
+  const gastosTotalMesAnterior = totales(filtrarMesAnteriorGastos(gastos));
+  if (gastosTotalMesAnterior === 0) {return 'invalido';}
+  else {
+  const comparacionTotal = (((gastosTotal - gastosTotalMesAnterior) / gastosTotalMesAnterior) * 100);
+  return comparacionTotal;
+  }
+}
+function mostrarComparacionMes() {
+  const comparacionTotal = calcularComparacionMes();
+  if (comparacionTotal === 'invalido') {
+    mensajeComparacion.textContent = 'No hay datos suficientes';
+    comparacionMeses.textContent = '0%'
+  } else if (comparacionTotal < 0){
+    mensajeComparacion.textContent = 'Gastas menos que en los mismos días del mes pasado';
+    comparacionMeses.textContent = `${comparacionTotal}%`
+  } else if (comparacionTotal > 0) {
+    mensajeComparacion.textContent = 'Gastas más que en los mismos días del mes pasado';
+    comparacionMeses.textContent = `${comparacionTotal}%`
+  } else if (comparacionTotal === 0) {
+    mensajeComparacion.textContent = 'Gastas lo mismo que en los mismos días del mes pasado';
+    comparacionMeses.textContent = `${comparacionTotal}%`
+  }
 }
