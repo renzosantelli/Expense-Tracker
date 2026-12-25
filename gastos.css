@@ -631,7 +631,7 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   font-family: "DM Mono", monospace;
   color: var(--verde);
 }
-#recVencimiento {
+.recVencimiento {
   color: var(--texto-suave);
   font-size: 0.8rem;
 }
