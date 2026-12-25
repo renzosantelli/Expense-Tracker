@@ -486,8 +486,6 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
-
-/* Tarjetas */
 .balancesTotales,
 .metricasMes,
 .comparativaMeses,
@@ -513,8 +511,6 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   color: var(--texto-suave);
   font-size: 0.8rem;
 }
-
-/* Tarjeta de balance total */
 .balancesTotales {
   background: var(--verde);
   color: var(--fondo);
@@ -537,8 +533,6 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
   font-size: 0.8rem;
   font-weight: 600;
 }
-
-/* Números */
 #ingresoTotalMes,
 #gastoTotalMes,
 #balanceTotalMes,
@@ -555,4 +549,25 @@ body:has(#btnInicio.pestañaActiva) .pestañaActiva {
 }
 #gastoTotalMes {
   color: var(--rojo);
+}
+
+#categoriasTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.filaTop {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+.riel {
+  height: 0.4rem;
+  background-color: var(--fondo);
+  border-radius: 1rem;
+}
+.relleno {
+  height: 100%;
+  background-color: var(--verde);
+  border-radius: 1rem;
 }
